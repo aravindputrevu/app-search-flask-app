@@ -8,9 +8,12 @@ app = Flask(__name__)
 with open("config.json") as json_data_file:
     config = json.load(json_data_file)
 
-client = AppSearch(
-    config['appsearch']['base_endpoint'],
-    http_auth=config['appsearch']['api_key'])
+base_endpoint = config['appsearch']['base_endpoint']
+api_key = config['appsearch']['api_key']
+if base_endpoint and api_key:
+    client = AppSearch(base_endpoint, http_auth=api_key)
+else:
+    client = None
 
 engine_name = config['appsearch']['engine_name']
 
